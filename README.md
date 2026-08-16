@@ -40,7 +40,7 @@ We don't hand-write this one. We describe it and have AI build it.
 
 1. Open **Google AI Studio**.
 2. If you're offered a choice of model, pick **Gemini 3 Flash preview**. Model names change fast, so if that exact one is gone, choose the newest fast Gemini preview available. The fast models are plenty for this.
-3. Paste in the contents of **`prompt.md`** (provided alongside this guide). That prompt describes the whole app: the two pages, the two tokens, the data model, and how to talk to Upstash.
+3. Paste in the contents of [prompt.md](prompt.md). That prompt describes the whole app: the two pages, the two tokens, the data model, and how to talk to Upstash.
 4. Let it build. You will get a working app with an admin page and a player page, running inside AI Studio.
 
 **Every build comes out a little different.** AI Studio writes the code fresh each time, so your version will not match anyone else's exactly. That is fine. Your job in this step is simply to get *your* version working inside AI Studio. If you are not sure where to paste your Upstash URL and tokens, or something does not run, **ask the AI Studio chat directly**: "where do I put my Upstash credentials?", "it's not loading the question, can you help?". Treat the chat as your build partner.
@@ -82,7 +82,7 @@ On the admin page, hit **Reveal**. It reads `correct` from Redis and shows which
 
 So far both pages live together inside AI Studio. Before we put the player page online, we split the app into two clean folders, because the player page must never carry the admin's read-write token.
 
-1. In the same AI Studio chat, paste in the contents of **`prompt2.md`** (provided alongside this guide).
+1. In the same AI Studio chat, paste in the contents of [prompt2.md](prompt.md).
 2. It will produce two folders: **`dist-player/`** (player page, read-only token) and **`dist-admin/`** (admin page, read-write token).
 
 Keep `dist-admin/` for yourself, you run it locally as the host. Only `dist-player/` goes public, in the next step.
